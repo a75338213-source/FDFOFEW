@@ -64,7 +64,7 @@ public final class ElfSkills {
         public int cooldownTicks() { return 20 * 35; }
 
         public boolean cast(ServerPlayer p) {
-            p.addEffect(new MobEffectInstance(ModEffects.NATURE_BUFF, 20 * 10, 0));
+            p.addEffect(new MobEffectInstance(ModEffects.natureBuff(), 20 * 10, 0));
             ((ServerLevel) p.level()).sendParticles(ParticleTypes.HAPPY_VILLAGER,
                     p.getX(), p.getY() + 1, p.getZ(), 20, 0.5, 0.8, 0.5, 0.0);
             return true;
