@@ -16,7 +16,7 @@ public final class Stats {
     /** 임시 버프까지 포함한 유효 능력치 (서버/클라 공용) */
     public static double total(RpgData d, @Nullable Player p, Stat s) {
         double v = permanent(d, s);
-        if (p != null && p.hasEffect(ModEffects.NATURE_BUFF)) {
+        if (p != null && p.hasEffect(ModEffects.natureBuff())) {
             if (s == Stat.INT) v += Formulas.NATURE_BUFF_INT;
             if (s == Stat.AGI) v += Formulas.NATURE_BUFF_AGI;
         }
