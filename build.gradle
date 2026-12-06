@@ -12,7 +12,6 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
-   
     runs {
         configureEach {
             workingDirectory project.file('run')
@@ -33,6 +32,5 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties props
     filesMatching(['META-INF/mods.toml']) { expand props }
 }
-
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

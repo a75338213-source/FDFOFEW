@@ -34,6 +34,7 @@ public record CastSkillPacket(int slot) {
         if (s.cast(p)) {
             end[m.slot] = now + s.cooldownTicks();
             Network.sendTo(p, new CooldownPacket(m.slot, s.cooldownTicks()));
+            p.displayClientMessage(Component.literal(s.name() + " 시전! (재사용 " + (s.cooldownTicks() / 20) + "초)"), true);
         }
     }
 }
