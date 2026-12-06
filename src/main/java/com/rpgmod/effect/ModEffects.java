@@ -1,6 +1,8 @@
 package com.rpgmod.effect;
 
 import com.rpgmod.RpgMod;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.DeferredRegister;
@@ -14,4 +16,8 @@ public final class ModEffects {
 
     public static final RegistryObject<MobEffect> NATURE_BUFF =
             EFFECTS.register("nature_buff", NatureBuffEffect::new);
+
+    public static Holder<MobEffect> natureBuff() {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(NATURE_BUFF.get());
+    }
 }
